@@ -1,0 +1,10 @@
+node_modules
+dist
+uploads/*
+!uploads/.gitkeep
+data/cms.json
+.env
+.env.local
+.vercel
+.DS_Store
+Thumbs.db

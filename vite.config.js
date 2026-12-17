@@ -1,0 +1,19 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import path from 'path';
+
+export default defineConfig({
+  plugins: [react()],
+  root: path.resolve(process.cwd(), 'client'),
+  publicDir: path.resolve(process.cwd(), 'client/public'),
+  build: {
+    outDir: path.resolve(process.cwd(), 'dist'),
+    emptyOutDir: true
+  },
+  server: {
+    proxy: {
+      '/api': 'http://localhost:3055',
+      '/uploads': 'http://localhost:3055'
+    }
+  }
+});
